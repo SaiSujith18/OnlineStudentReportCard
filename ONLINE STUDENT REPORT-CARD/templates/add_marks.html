@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student Marks</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<h2>Add Student Marks</h2>
+<form method="post">
+  <label>Student Name:</label>
+  <input type="text" name="name" required><br>
+
+  <label>Roll Number (e.g., HT011):</label>
+  <input type="text" name="roll" required><br>
+
+  <label>DBMS Marks:</label>
+  <input type="number" name="DBMS" min="0" max="100" required><br>
+
+  <label>JAVA Marks:</label>
+  <input type="number" name="JAVA" min="0" max="100" required><br>
+
+  <label>PYTHON Marks:</label>
+  <input type="number" name="PYTHON" min="0" max="100" required><br>
+
+  <input type="submit" value="Add Marks">
+</form>
+
+<p><a href="/student">Go to Student Login</a></p>
+</body>
+</html>
+

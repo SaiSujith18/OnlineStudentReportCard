@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Report Card</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="report-card">
+    <h2>Student Report Card</h2>
+    <p>Name: {{ student['name'] }}</p>
+    <p>Roll Number: {{ student['roll_number'] }}</p>
+
+    <table>
+        <tr><th>Subject</th><th>Marks</th></tr>
+        <tr><td>DBMS</td><td>{{ student['DBMS'] }}</td></tr>
+        <tr><td>JAVA</td><td>{{ student['JAVA'] }}</td></tr>
+        <tr><td>PYTHON</td><td>{{ student['PYTHON'] }}</td></tr>
+        <tr><th>Total</th><td>{{ student['DBMS'] + student['JAVA'] + student['PYTHON'] }}</td></tr>
+        <tr><th>Average</th><td>{{ (student['DBMS'] + student['JAVA'] + student['PYTHON']) // 3 }}</td></tr>
+        <tr>
+            <th>Grade</th>
+            <td>
+                {% set avg = (student['DBMS'] + student['JAVA'] + student['PYTHON']) // 3 %}
+                {% if avg >= 90 %}
+                    A+
+                {% elif avg >= 75 %}
+                    A
+                {% elif avg >= 60 %}
+                    B
+                {% elif avg >= 50 %}
+                    C
+                {% else %}
+                    F
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <br>
+    <p style="text-align: center;"><a href="/student">Check Another</a></p>
+</div>
+</body>
+</html>
+
